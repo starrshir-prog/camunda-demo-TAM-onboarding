@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camunda TAM Onboarding — Learning Path Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #FF6B2B;
+  --orange-light: #FFF0EA;
+  --orange-mid: #FFD4C0;
+  --orange-dark: #C44A10;
+  --teal: #0F7B6C;
+  --teal-light: #E0F5F2;
+  --teal-mid: #7DCCC4;
+  --teal-dark: #085048;
+  --navy: #0D1F3C;
+  --navy-mid: #1A3560;
+  --slate: #4A5568;
+  --slate-light: #718096;
+  --gray-50: #F9F9F8;
+  --gray-100: #F0EFEB;
+  --gray-200: #E2E0DA;
+  --gray-300: #C8C5BC;
+  --surface: #FFFFFF;
+  --bg: #F4F3EF;
+  --text: #0D1F3C;
+  --text-secondary: #4A5568;
+  --text-muted: #8896A8;
+  --border: #E2E0DA;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+}
+
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--navy);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.camunda-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: -0.01em;
+}
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--orange);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+}
+.header-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+.header-title { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 400; }
+.header-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(255,107,43,0.2);
+  color: var(--orange-mid);
+  border: 1px solid rgba(255,107,43,0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 56px 40px 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.hero-inner { max-width: 1040px; margin: 0 auto; }
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+.hero-tag::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 1px;
+}
+.hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  max-width: 640px;
+}
+.hero h1 span { color: var(--orange); }
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stat { }
+.hero-stat-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-val span { color: var(--orange); }
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── CONTAINER ── */
+.container { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
+
+/* ── SECTION TITLES ── */
+.section-header { margin-bottom: 24px; }
+.section-tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.section-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ── TRACK SELECTOR ── */
+.track-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.track-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.15s;
+  flex: 1;
+  min-width: 200px;
+}
+.track-btn:hover { border-color: var(--orange); }
+.track-btn.active {
+  border-color: var(--orange);
+  background: var(--orange-light);
+}
+.track-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.track-icon.tech { background: #EEF2FF; }
+.track-icon.biz { background: var(--teal-light); }
+.track-info { text-align: left; }
+.track-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.track-desc { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+/* ── JOURNEY PHASES ── */
+.phases { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+.phase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+.phase-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+.phase-30 .phase-number { background: var(--orange-light); color: var(--orange-dark); }
+.phase-60 .phase-number { background: var(--teal-light); color: var(--teal-dark); }
+.phase-90 .phase-number { background: #EEF2FF; color: #3730A3; }
+.phase-meta { flex: 1; }
+.phase-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.phase-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.phase-goal { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.phase-toggle {
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  font-weight: 300;
+}
+.phase-toggle.open { transform: rotate(45deg); }
+
+.phase-body { padding: 24px; display: none; }
+.phase-body.open { display: block; }
+
+.milestones { display: flex; flex-direction: column; gap: 12px; }
+.milestone {
+  display: flex;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-sm);
+  align-items: flex-start;
+}
+.milestone-week {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-width: 42px;
+  padding-top: 2px;
+}
+.milestone-content { flex: 1; }
+.milestone-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.milestone-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.milestone-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.mtag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.mtag-read { background: #EEF2FF; color: #3730A3; }
+.mtag-sandbox { background: var(--orange-light); color: var(--orange-dark); }
+.mtag-shadow { background: var(--teal-light); color: var(--teal-dark); }
+.mtag-assess { background: #FEF9C3; color: #854D0E; }
+.mtag-deliver { background: #FCE7F3; color: #9D174D; }
+
+.readiness-bar {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-100);
+}
+.readiness-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.readiness-items { display: flex; flex-direction: column; gap: 8px; }
+.readiness-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.r-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.r-dot.green { background: var(--teal); }
+.r-dot.orange { background: var(--orange); }
+.r-dot.gray { background: var(--gray-300); }
+
+/* ── BPMN DIAGRAM ── */
+.bpmn-section { margin-bottom: 40px; }
+.bpmn-level-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.bpmn-tab {
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.bpmn-tab:hover { border-color: var(--orange); color: var(--text); }
+.bpmn-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+.bpmn-diagram-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.bpmn-diagram-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bpmn-diagram-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.bpmn-diagram-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.bpmn-canvas { padding: 32px 24px; overflow-x: auto; }
+.bpmn-legend {
+  display: flex;
+  gap: 16px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--gray-50);
+  flex-wrap: wrap;
+}
+.bleg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); }
+.bleg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── METRICS ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.metric-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--orange-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.metric-val { font-size: 28px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+.metric-val span { font-size: 16px; color: var(--orange); }
+.metric-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.metric-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ── BYLINE ── */
+.byline {
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.byline-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.byline-name { font-size: 15px; font-weight: 600; color: white; margin-bottom: 4px; }
+.byline-role { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+.byline-text { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+.byline-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.byline-chip {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 32px 20px; }
+  .hero h1 { font-size: 26px; }
+  .container { padding: 24px 16px; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .header { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="camunda-logo">
+      <div class="logo-mark">C</div>
+      Camunda
+    </div>
+    <div class="header-divider"></div>
+    <span class="header-title">TAM Onboarding · Learning Path Design</span>
+  </div>
+  <div class="header-badge">Concept · 2026</div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Senior Technical Productivity Manager</div>
+    <h1>TAM Onboarding<br><span>Learning Path</span></h1>
+    <p class="hero-sub">A structured 30/60/90 day enablement program that gets Technical Account Managers to confident, independent delivery — faster. Two parallel tracks designed for different starting points.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">30<span>/60/90</span></div>
+        <div class="hero-stat-label">Day phases</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">2</div>
+        <div class="hero-stat-label">Learner tracks</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3</div>
+        <div class="hero-stat-label">Readiness gates</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">5</div>
+        <div class="hero-stat-label">Content formats</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Track selector -->
+  <div class="section-header">
+    <div class="section-tag">Step 1 — Choose track</div>
+    <div class="section-title">Two tracks, one destination</div>
+    <div class="section-sub">Select the TAM persona to see their tailored learning path</div>
+  </div>
+
+  <div class="track-selector">
+    <div class="track-btn active" id="btn-tech" onclick="setTrack('tech')">
+      <div class="track-icon tech">⚙️</div>
+      <div class="track-info">
+        <div class="track-name">Track A — Technical</div>
+        <div class="track-desc">Ex-developer, solutions engineer, or DevOps background</div>
+      </div>
+    </div>
+    <div class="track-btn" id="btn-biz" onclick="setTrack('biz')">
+      <div class="track-icon biz">📋</div>
+      <div class="track-info">
+        <div class="track-name">Track B — Business</div>
+        <div class="track-desc">Consulting, implementation, or account management background</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journey phases -->
+  <div class="section-header">
+    <div class="section-tag">Step 2 — Learning journey</div>
+    <div class="section-title">30 / 60 / 90 day program</div>
+    <div class="section-sub">Click each phase to expand milestones and readiness criteria</div>
+  </div>
+
+  <div class="phases" id="phases-container"></div>
+
+  <!-- BPMN section -->
+  <div class="bpmn-section">
+    <div class="section-header">
+      <div class="section-tag">Step 3 — Core use case</div>
+      <div class="section-title">Invoice approval flow</div>
+      <div class="section-sub">The anchor use case TAMs learn to implement and explain to clients. Two complexity levels mirror the two learning tracks.</div>
+    </div>
+
+    <div class="bpmn-level-tabs">
+      <div class="bpmn-tab active" id="btab-l1" onclick="setBPMN('l1')">Level 1 — Business track</div>
+      <div class="bpmn-tab" id="btab-l2" onclick="setBPMN('l2')">Level 2 — Technical track</div>
+    </div>
+
+    <div class="bpmn-diagram-wrap">
+      <div class="bpmn-diagram-header">
+        <div>
+          <div class="bpmn-diagram-title" id="bpmn-title">Invoice Approval — Simple Flow</div>
+          <div class="bpmn-diagram-sub" id="bpmn-sub">5 steps · Single approver · No exception handling · Good for business audiences</div>
+        </div>
+      </div>
+      <div class="bpmn-canvas" id="bpmn-canvas"></div>
+      <div class="bpmn-legend">
+        <div class="bleg"><div class="bleg-dot" style="background:#0D1F3C;border-radius:50%"></div>Start / End event</div>
+        <div class="bleg"><div class="bleg-dot" style="background:#FF6B2B;border-radius:3px"></div>Task (human or service)</div>
+        <div class="bleg"><div class="bleg-dot" style="background:#0F7B6C;border-radius:50%;transform:rotate(45deg)"></div>Gateway (decision)</div>
+        <div class="bleg"><div class="bleg-dot" style="background:#8896A8;border-radius:2px"></div>Sequence flow</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="section-header">
+    <div class="section-tag">Step 4 — Measuring impact</div>
+    <div class="section-title">How I'd measure ROI</div>
+    <div class="section-sub">Enablement without measurement is just content. These are the three signals that matter.</div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon">⏱</div>
+      <div class="metric-val">45<span>d</span></div>
+      <div class="metric-name">Time-to-first-delivery</div>
+      <div class="metric-desc">Days from hire to independently leading a customer implementation session. Baseline without structured program: ~90 days.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📈</div>
+      <div class="metric-val">85<span>%</span></div>
+      <div class="metric-name">90-day readiness score</div>
+      <div class="metric-desc">% of TAMs passing all three readiness gates within 90 days. Assessed via scenario-based evaluation, not just content completion.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🔁</div>
+      <div class="metric-val">3<span>x</span></div>
+      <div class="metric-name">Content reuse rate</div>
+      <div class="metric-desc">Playbooks and assets created during onboarding reused across the broader post-sales team — a measure of scalability beyond the individual.</div>
+    </div>
+  </div>
+
+  <!-- Byline -->
+  <div class="byline">
+    <div class="byline-avatar">SS</div>
+    <div>
+      <div class="byline-name">Shir Star</div>
+      <div class="byline-role">Technical Product Manager · Candidate, Senior Technical Productivity Manager</div>
+      <div class="byline-text">Built on direct experience designing onboarding programs for Product Managers at AT&T and GTM + implementation training at Tipalti during new feature releases. Post-sales background includes enabling Tier 3–4 support, implementation managers, solution consultants, and product marketing teams. Integration design work (Tipalti ↔ Amazon Punchout, Tipalti ↔ DocuSign) informs the technical fluency needed to build content that holds up with engineers.</div>
+      <div class="byline-chips">
+        <span class="byline-chip">AT&T PM Onboarding</span>
+        <span class="byline-chip">Tipalti GTM Enablement</span>
+        <span class="byline-chip">Post-sales Training</span>
+        <span class="byline-chip">Integration Design</span>
+        <span class="byline-chip">Notion · Miro · Confluence</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const trackData = {
+  tech: [
+    {
+      phase: '30', label: 'Day 1–30', title: 'Foundation & Context', goal: 'Understand Camunda\'s product architecture, key personas, and how BPMN maps to the platform',
+      milestones: [
+        { week: 'Wk 1', title: 'Platform orientation', desc: 'Hands-on walkthrough of Camunda 8 SaaS: Web Modeler, clusters, Operate, Tasklist. Goal: deploy a process end-to-end unassisted.', tags: ['sandbox', 'read'] },
+        { week: 'Wk 2', title: 'BPMN deep dive — technical layer', desc: 'Advanced symbols: ad-hoc sub-processes, event-based gateways, compensation. Focus on executable BPMN vs. documentation-only BPMN.', tags: ['read', 'sandbox'] },
+        { week: 'Wk 3', title: 'Zeebe + job workers', desc: 'Understand how the workflow engine processes tokens, handles retries, and exposes job worker APIs. Write a simple Java/Node.js worker.', tags: ['sandbox', 'assess'] },
+        { week: 'Wk 4', title: 'Shadow 2 customer calls', desc: 'Observe a senior TAM on an onboarding call and an architecture review. Document gaps between customer expectations and platform reality.', tags: ['shadow'] },
+      ],
+      readiness: [
+        { label: 'Can deploy a process to a Camunda cluster independently', status: 'green' },
+        { label: 'Can explain Zeebe\'s role to a developer audience', status: 'green' },
+        { label: 'Can identify the right gateway type for a given decision pattern', status: 'orange' },
+      ]
+    },
+    {
+      phase: '60', label: 'Day 31–60', title: 'Use Case Mastery', goal: 'Build and present the 5 core use cases customers bring to Camunda TAMs',
+      milestones: [
+        { week: 'Wk 5–6', title: 'Invoice approval flow — Level 2', desc: 'Implement the full invoice approval flow with parallel approvals, timer escalation, and exception handling. Document architectural decisions.', tags: ['sandbox', 'deliver'] },
+        { week: 'Wk 6', title: 'API integration patterns', desc: 'Connect a process to an external REST API using Connectors and element templates. Practice the Amazon Punchout-style integration pattern.', tags: ['sandbox', 'read'] },
+        { week: 'Wk 7', title: 'Agentic AI in BPMN', desc: 'Model a process using ad-hoc sub-processes to orchestrate AI agent decisions. Understand where deterministic vs. AI-driven flow applies.', tags: ['read', 'sandbox'] },
+        { week: 'Wk 8', title: 'Internal dry-run delivery', desc: 'Present the invoice approval use case to a mixed audience (1 engineer, 1 business stakeholder). Receive structured feedback.', tags: ['deliver', 'assess'] },
+      ],
+      readiness: [
+        { label: 'Can implement all 5 core use cases without reference docs', status: 'green' },
+        { label: 'Can explain Connector architecture to a DevOps audience', status: 'green' },
+        { label: 'Can lead a customer architecture review with a senior TAM present', status: 'orange' },
+      ]
+    },
+    {
+      phase: '90', label: 'Day 61–90', title: 'Independent Delivery', goal: 'Lead customer engagements solo and contribute to the enablement content library',
+      milestones: [
+        { week: 'Wk 9–10', title: 'First solo customer onboarding', desc: 'Lead a full onboarding engagement with a new customer. Senior TAM available async for escalation only.', tags: ['deliver'] },
+        { week: 'Wk 11', title: 'Contribute one playbook to team library', desc: 'Formalize one use case or troubleshooting pattern into a reusable playbook for the broader TAM team.', tags: ['deliver', 'assess'] },
+        { week: 'Wk 12', title: '90-day readiness assessment', desc: 'Scenario-based evaluation: given a customer problem, design the solution architecture and present it. Pass threshold: 80% rubric score.', tags: ['assess'] },
+      ],
+      readiness: [
+        { label: 'Can lead a full customer implementation cycle independently', status: 'green' },
+        { label: 'Has contributed at least one reusable asset to the team library', status: 'green' },
+        { label: 'Passes 90-day scenario assessment at 80%+ rubric score', status: 'green' },
+      ]
+    }
+  ],
+  biz: [
+    {
+      phase: '30', label: 'Day 1–30', title: 'Business Context First', goal: 'Understand Camunda\'s value proposition and map it to customer business problems — before diving deep into technical detail',
+      milestones: [
+        { week: 'Wk 1', title: 'Value proposition & ICP', desc: 'Study Camunda\'s 5 core customer use cases, key verticals (FSI, telecom, healthcare), and how the product is positioned vs. competitors.', tags: ['read', 'shadow'] },
+        { week: 'Wk 2', title: 'BPMN Level 1 — business reading', desc: 'Learn to read and discuss BPMN diagrams as a business analyst. Focus on pools, lanes, tasks, and gateways. Model the invoice approval Level 1 flow.', tags: ['sandbox', 'read'] },
+        { week: 'Wk 3', title: 'Shadow 3 customer calls', desc: 'Observe discovery call, onboarding kickoff, and a QBR. Document the language customers use to describe process problems.', tags: ['shadow'] },
+        { week: 'Wk 4', title: 'Translate a customer problem to a BPMN sketch', desc: 'Given a written customer scenario, create a readable BPMN diagram that a developer could implement. Reviewed by a senior TAM.', tags: ['sandbox', 'assess'] },
+      ],
+      readiness: [
+        { label: 'Can explain Camunda\'s value to a CFO-level audience in 5 minutes', status: 'green' },
+        { label: 'Can read any Level 1 BPMN diagram and describe the process in plain language', status: 'green' },
+        { label: 'Can sketch a basic process model from a customer description', status: 'orange' },
+      ]
+    },
+    {
+      phase: '60', label: 'Day 31–60', title: 'Technical Confidence', goal: 'Build enough technical depth to have credible conversations with developer-side stakeholders',
+      milestones: [
+        { week: 'Wk 5', title: 'Camunda platform hands-on', desc: 'Deploy a pre-built process in Camunda SaaS. Learn Operate, Tasklist, and Web Modeler UI. Goal: navigate the platform confidently in a customer screen-share.', tags: ['sandbox'] },
+        { week: 'Wk 6', title: 'Invoice approval — Level 1 delivery', desc: 'Walk through the Level 1 invoice approval flow as if presenting to a customer\'s business team. Practice translating each element into business language.', tags: ['deliver', 'assess'] },
+        { week: 'Wk 7', title: 'Connectors & integrations overview', desc: 'Understand how Camunda connects to external systems (Slack, SAP, REST APIs). No coding required — focus on architecture conversation patterns.', tags: ['read', 'sandbox'] },
+        { week: 'Wk 8', title: 'Co-deliver a technical session', desc: 'Co-present a use case implementation session with a senior TAM. Own the business context framing; TAM handles deep technical Q&A.', tags: ['deliver', 'shadow'] },
+      ],
+      readiness: [
+        { label: 'Can navigate Camunda SaaS confidently in a live customer session', status: 'green' },
+        { label: 'Can explain integration patterns without writing code', status: 'green' },
+        { label: 'Can handle business-level technical Q&A without escalating', status: 'orange' },
+      ]
+    },
+    {
+      phase: '90', label: 'Day 61–90', title: 'Customer Ownership', goal: 'Lead customer engagements from business discovery through to implementation handoff',
+      milestones: [
+        { week: 'Wk 9–10', title: 'Own a full customer onboarding (with escalation path)', desc: 'Lead all customer-facing sessions. Escalate deep engineering questions to a technical TAM — but own the relationship and project tracking.', tags: ['deliver'] },
+        { week: 'Wk 11', title: 'Contribute a discovery playbook', desc: 'Document your discovery question framework — the questions that reliably surface the right use case for a customer. Share with the team.', tags: ['deliver', 'assess'] },
+        { week: 'Wk 12', title: '90-day readiness assessment', desc: 'Given a customer scenario brief, present a recommended Camunda solution and success plan. Pass threshold: 80% rubric score.', tags: ['assess'] },
+      ],
+      readiness: [
+        { label: 'Can own end-to-end customer onboarding with async technical escalation only', status: 'green' },
+        { label: 'Has documented and shared at least one reusable discovery or delivery asset', status: 'green' },
+        { label: 'Passes 90-day scenario assessment at 80%+ rubric score', status: 'green' },
+      ]
+    }
+  ]
+};
+
+const tagMap = {
+  read: ['mtag-read', 'Reading'],
+  sandbox: ['mtag-sandbox', 'Sandbox'],
+  shadow: ['mtag-shadow', 'Shadowing'],
+  assess: ['mtag-assess', 'Assessment'],
+  deliver: ['mtag-deliver', 'Delivery'],
+};
+
+const statusColor = { green: 'green', orange: 'orange', gray: 'gray' };
+
+let currentTrack = 'tech';
+let openPhases = { 0: true, 1: false, 2: false };
+
+function setTrack(t) {
+  currentTrack = t;
+  document.getElementById('btn-tech').classList.toggle('active', t === 'tech');
+  document.getElementById('btn-biz').classList.toggle('active', t === 'biz');
+  openPhases = { 0: true, 1: false, 2: false };
+  renderPhases();
+}
+
+function togglePhase(i) {
+  openPhases[i] = !openPhases[i];
+  renderPhases();
+}
+
+function renderPhases() {
+  const data = trackData[currentTrack];
+  const container = document.getElementById('phases-container');
+  container.innerHTML = '';
+  data.forEach((phase, i) => {
+    const isOpen = openPhases[i];
+    const phaseColors = ['30', '60', '90'];
+    const div = document.createElement('div');
+    div.className = `phase-card phase-${phaseColors[i]}`;
+    div.innerHTML = `
+      <div class="phase-header" onclick="togglePhase(${i})">
+        <div class="phase-number">${String(i+1).padStart(2,'0')}</div>
+        <div class="phase-meta">
+          <div class="phase-label">${phase.label}</div>
+          <div class="phase-title">${phase.title}</div>
+          <div class="phase-goal">${phase.goal}</div>
+        </div>
+        <div class="phase-toggle ${isOpen ? 'open' : ''}">+</div>
+      </div>
+      <div class="phase-body ${isOpen ? 'open' : ''}">
+        <div class="milestones">
+          ${phase.milestones.map(m => `
+            <div class="milestone">
+              <div class="milestone-week">${m.week}</div>
+              <div class="milestone-content">
+                <div class="milestone-title">${m.title}</div>
+                <div class="milestone-desc">${m.desc}</div>
+                <div class="milestone-tags">
+                  ${m.tags.map(t => `<span class="mtag ${tagMap[t][0]}">${tagMap[t][1]}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="readiness-bar">
+          <div class="readiness-label">Readiness gate — exit criteria</div>
+          <div class="readiness-items">
+            ${phase.readiness.map(r => `
+              <div class="readiness-item">
+                <div class="r-dot ${r.status}"></div>
+                ${r.label}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ── BPMN SVG ──
+const bpmnData = {
+  l1: {
+    title: 'Invoice Approval — Simple Flow',
+    sub: '5 steps · Single approver · No exception handling · Designed for business-track TAMs to present to non-technical clients',
+    svg: `
+<svg viewBox="0 0 860 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:700px;font-family:'Outfit',sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#8896A8"/>
+    </marker>
+  </defs>
+  <!-- Pool -->
+  <rect x="10" y="10" width="840" height="160" rx="8" fill="#F9F9F8" stroke="#E2E0DA" stroke-width="1"/>
+  <rect x="10" y="10" width="32" height="160" rx="8" fill="#0D1F3C"/>
+  <text x="26" y="95" text-anchor="middle" transform="rotate(-90,26,95)" font-size="11" font-weight="600" fill="white" letter-spacing="0.05em">FINANCE DEPARTMENT</text>
+
+  <!-- Start -->
+  <circle cx="90" cy="90" r="18" fill="white" stroke="#0D1F3C" stroke-width="2"/>
+  <circle cx="90" cy="90" r="12" fill="#0D1F3C"/>
+  <text x="90" y="128" text-anchor="middle" font-size="11" fill="#4A5568">Invoice</text>
+  <text x="90" y="141" text-anchor="middle" font-size="11" fill="#4A5568">received</text>
+
+  <!-- Arrow 1 -->
+  <line x1="108" y1="90" x2="158" y2="90" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Task 1 -->
+  <rect x="160" y="62" width="120" height="56" rx="8" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="160" y="62" width="120" height="8" rx="8" fill="#FF6B2B" style="border-radius:8px 8px 0 0"/>
+  <text x="220" y="98" text-anchor="middle" font-size="12" font-weight="500" fill="#0D1F3C">Review</text>
+  <text x="220" y="113" text-anchor="middle" font-size="11" fill="#4A5568">invoice</text>
+
+  <!-- Arrow 2 -->
+  <line x1="280" y1="90" x2="330" y2="90" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Gateway -->
+  <polygon points="355,68 380,90 355,112 330,90" fill="white" stroke="#0F7B6C" stroke-width="2"/>
+  <text x="355" y="130" text-anchor="middle" font-size="11" fill="#4A5568">Approve?</text>
+
+  <!-- Arrow approved -->
+  <line x1="380" y1="90" x2="430" y2="90" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="405" y="84" text-anchor="middle" font-size="10" fill="#0F7B6C">Yes</text>
+
+  <!-- Task 2 -->
+  <rect x="432" y="62" width="120" height="56" rx="8" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="432" y="62" width="120" height="8" rx="8" fill="#FF6B2B"/>
+  <text x="492" y="98" text-anchor="middle" font-size="12" font-weight="500" fill="#0D1F3C">Process</text>
+  <text x="492" y="113" text-anchor="middle" font-size="11" fill="#4A5568">payment</text>
+
+  <!-- Arrow rejected (down) -->
+  <line x1="355" y1="112" x2="355" y2="148" stroke="#8896A8" stroke-width="1.5"/>
+  <line x1="355" y1="148" x2="462" y2="148" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="340" y="138" text-anchor="middle" font-size="10" fill="#E24B4A">No</text>
+
+  <!-- Task rejected -->
+  <rect x="464" y="130" width="110" height="36" rx="6" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <text x="519" y="152" text-anchor="middle" font-size="11" font-weight="500" fill="#0D1F3C">Notify sender</text>
+
+  <!-- Arrow 3 -->
+  <line x1="552" y1="90" x2="602" y2="90" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Task 3 -->
+  <rect x="604" y="62" width="120" height="56" rx="8" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="604" y="62" width="120" height="8" rx="8" fill="#FF6B2B"/>
+  <text x="664" y="98" text-anchor="middle" font-size="12" font-weight="500" fill="#0D1F3C">Send</text>
+  <text x="664" y="113" text-anchor="middle" font-size="11" fill="#4A5568">confirmation</text>
+
+  <!-- Arrow 4 -->
+  <line x1="724" y1="90" x2="762" y2="90" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- End -->
+  <circle cx="780" cy="90" r="18" fill="white" stroke="#0D1F3C" stroke-width="3"/>
+  <circle cx="780" cy="90" r="11" fill="#0D1F3C"/>
+  <text x="780" y="128" text-anchor="middle" font-size="11" fill="#4A5568">Invoice</text>
+  <text x="780" y="141" text-anchor="middle" font-size="11" fill="#4A5568">closed</text>
+</svg>`
+  },
+  l2: {
+    title: 'Invoice Approval — Advanced Flow',
+    sub: 'Parallel approval gates · Timer escalation · Exception handling · Designed for technical-track TAMs implementing with engineering teams',
+    svg: `
+<svg viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:760px;font-family:'Outfit',sans-serif">
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#8896A8"/>
+    </marker>
+  </defs>
+
+  <!-- Pool outer -->
+  <rect x="10" y="10" width="940" height="300" rx="8" fill="#F9F9F8" stroke="#E2E0DA" stroke-width="1"/>
+  <rect x="10" y="10" width="32" height="300" rx="8" fill="#0D1F3C"/>
+  <text x="26" y="165" text-anchor="middle" transform="rotate(-90,26,165)" font-size="11" font-weight="600" fill="white" letter-spacing="0.05em">FINANCE · APPROVAL PROCESS</text>
+
+  <!-- Lane 1: Finance -->
+  <rect x="42" y="10" width="908" height="150" fill="white" stroke="#E2E0DA" stroke-width="0.5"/>
+  <text x="56" y="88" font-size="10" fill="#8896A8" font-weight="500">Finance team</text>
+
+  <!-- Lane 2: System -->
+  <rect x="42" y="160" width="908" height="150" fill="#F9F9F8" stroke="#E2E0DA" stroke-width="0.5"/>
+  <text x="56" y="240" font-size="10" fill="#8896A8" font-weight="500">System / service tasks</text>
+
+  <!-- Start -->
+  <circle cx="90" cy="85" r="16" fill="white" stroke="#0D1F3C" stroke-width="2"/>
+  <circle cx="90" cy="85" r="10" fill="#0D1F3C"/>
+  <text x="90" y="116" text-anchor="middle" font-size="10" fill="#4A5568">Invoice</text>
+  <text x="90" y="128" text-anchor="middle" font-size="10" fill="#4A5568">received</text>
+
+  <line x1="106" y1="85" x2="148" y2="85" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Task: Validate -->
+  <rect x="150" y="60" width="100" height="50" rx="7" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="150" y="60" width="100" height="7" rx="7" fill="#8896A8"/>
+  <text x="200" y="89" text-anchor="middle" font-size="11" font-weight="500" fill="#0D1F3C">Validate</text>
+  <text x="200" y="102" text-anchor="middle" font-size="10" fill="#4A5568">invoice data</text>
+
+  <line x1="250" y1="85" x2="288" y2="85" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Parallel gateway split -->
+  <polygon points="308,65 328,85 308,105 288,85" fill="white" stroke="#0F7B6C" stroke-width="2"/>
+  <text x="308" y="81" text-anchor="middle" font-size="14" fill="#0F7B6C" font-weight="700">+</text>
+  <text x="308" y="120" text-anchor="middle" font-size="10" fill="#4A5568">Split</text>
+
+  <!-- Branch 1: Manager approval -->
+  <line x1="328" y1="85" x2="390" y2="85" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <rect x="392" y="60" width="110" height="50" rx="7" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="392" y="60" width="110" height="7" rx="7" fill="#FF6B2B"/>
+  <text x="447" y="89" text-anchor="middle" font-size="11" font-weight="500" fill="#0D1F3C">Manager</text>
+  <text x="447" y="102" text-anchor="middle" font-size="10" fill="#4A5568">approval</text>
+
+  <!-- Timer on manager approval -->
+  <circle cx="502" cy="60" r="9" fill="white" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="502" y="64" text-anchor="middle" font-size="9" fill="#EF9F27">⏱</text>
+  <text x="502" y="46" text-anchor="middle" font-size="9" fill="#EF9F27">48h</text>
+
+  <!-- Branch 2: Finance check (goes down to system lane) -->
+  <line x1="308" y1="105" x2="308" y2="235" stroke="#8896A8" stroke-width="1.5"/>
+  <line x1="308" y1="235" x2="388" y2="235" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <rect x="390" y="210" width="110" height="50" rx="7" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="390" y="210" width="110" height="7" rx="7" fill="#8896A8"/>
+  <text x="445" y="239" text-anchor="middle" font-size="11" font-weight="500" fill="#0D1F3C">ERP</text>
+  <text x="445" y="252" text-anchor="middle" font-size="10" fill="#4A5568">budget check</text>
+
+  <!-- Parallel join -->
+  <line x1="502" y1="85" x2="560" y2="85" stroke="#8896A8" stroke-width="1.5"/>
+  <line x1="500" y1="235" x2="560" y2="235" stroke="#8896A8" stroke-width="1.5"/>
+  <line x1="560" y1="85" x2="560" y2="235" stroke="#8896A8" stroke-width="1.5"/>
+  <line x1="560" y1="160" x2="598" y2="160" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <polygon points="618,140 638,160 618,180 598,160" fill="white" stroke="#0F7B6C" stroke-width="2"/>
+  <text x="618" y="156" text-anchor="middle" font-size="14" fill="#0F7B6C" font-weight="700">+</text>
+  <text x="618" y="196" text-anchor="middle" font-size="10" fill="#4A5568">Join</text>
+
+  <line x1="638" y1="160" x2="670" y2="160" stroke="#8896A8" stroke-width="1.5"/>
+  <line x1="670" y1="160" x2="670" y2="85" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Decision gateway -->
+  <polygon points="698,65 720,85 698,105 676,85" fill="white" stroke="#0F7B6C" stroke-width="2"/>
+  <text x="698" y="81" text-anchor="middle" font-size="13" fill="#0F7B6C">✕</text>
+  <text x="698" y="120" text-anchor="middle" font-size="10" fill="#4A5568">Both OK?</text>
+
+  <line x1="720" y1="85" x2="764" y2="85" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="742" y="79" text-anchor="middle" font-size="10" fill="#0F7B6C">Yes</text>
+
+  <!-- Task: Process payment -->
+  <rect x="766" y="210" width="110" height="50" rx="7" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="766" y="210" width="110" height="7" rx="7" fill="#8896A8"/>
+  <text x="821" y="239" text-anchor="middle" font-size="11" font-weight="500" fill="#0D1F3C">Process</text>
+  <text x="821" y="252" text-anchor="middle" font-size="10" fill="#4A5568">payment (ERP)</text>
+
+  <!-- Task: Approve & notify -->
+  <rect x="766" y="60" width="110" height="50" rx="7" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="766" y="60" width="110" height="7" rx="7" fill="#FF6B2B"/>
+  <text x="821" y="89" text-anchor="middle" font-size="11" font-weight="500" fill="#0D1F3C">Approve &</text>
+  <text x="821" y="102" text-anchor="middle" font-size="10" fill="#4A5568">notify sender</text>
+
+  <line x1="876" y1="85" x2="910" y2="85" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <!-- Rejection path -->
+  <line x1="698" y1="105" x2="698" y2="235" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="684" y="175" text-anchor="middle" font-size="10" fill="#E24B4A">No</text>
+
+  <!-- Reject task -->
+  <rect x="640" y="210" width="110" height="50" rx="7" fill="white" stroke="#E2E0DA" stroke-width="1.5"/>
+  <rect x="640" y="210" width="110" height="7" rx="7" fill="#E24B4A" style="opacity:0.7"/>
+  <text x="695" y="239" text-anchor="middle" font-size="11" font-weight="500" fill="#0D1F3C">Reject &</text>
+  <text x="695" y="252" text-anchor="middle" font-size="10" fill="#4A5568">log reason</text>
+
+  <!-- End events -->
+  <circle cx="928" cy="85" r="16" fill="white" stroke="#0D1F3C" stroke-width="3"/>
+  <circle cx="928" cy="85" r="10" fill="#0D1F3C"/>
+  <text x="928" y="116" text-anchor="middle" font-size="10" fill="#4A5568">Approved</text>
+
+  <line x1="876" y1="235" x2="910" y2="235" stroke="#8896A8" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <circle cx="928" cy="235" r="16" fill="white" stroke="#E24B4A" stroke-width="3"/>
+  <circle cx="928" cy="235" r="10" fill="#E24B4A"/>
+  <text x="928" y="266" text-anchor="middle" font-size="10" fill="#4A5568">Rejected</text>
+</svg>`
+  }
+};
+
+let currentBPMN = 'l1';
+function setBPMN(level) {
+  currentBPMN = level;
+  document.getElementById('btab-l1').classList.toggle('active', level === 'l1');
+  document.getElementById('btab-l2').classList.toggle('active', level === 'l2');
+  const d = bpmnData[level];
+  document.getElementById('bpmn-title').textContent = d.title;
+  document.getElementById('bpmn-sub').textContent = d.sub;
+  document.getElementById('bpmn-canvas').innerHTML = d.svg;
+}
+
+// Init
+renderPhases();
+setBPMN('l1');
+</script>
+</body>
+</html>
